@@ -1,0 +1,85 @@
+/* Ensure overlays are correctly positioned relative to video */
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+  transform: translate(0, 0);
+}
+
+/* Text overlay adjustments for smaller screens */
+.text-overlay {
+  font-size: 16px;
+  padding: 8px 12px;
+  min-width: 50px;
+  min-height: 30px;
+}
+
+/* Image overlay adjustments */
+.image-overlay {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+/* Error message improvements */
+.error-message {
+  pointer-events: all;
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre-line; /* preserves line breaks in error text */
+}
+
+/* Video element fit */
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* change to 'cover' for full-screen fill */
+}
+
+/* Sliders: Firefox support */
+.volume-slider::-moz-range-thumb,
+.seek-bar::-moz-range-thumb {
+  background: var(--primary);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .video-wrapper {
+    height: 250px;
+  }
+  
+  .text-overlay {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .control-btn {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .volume-slider,
+  .seek-bar {
+    width: 100%;
+  }
+}
+
+/* Optional: HLS overlay warning */
+.hls-warning {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 165, 0, 0.85);
+  color: #000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 25;
+  text-align: center;
+}
