@@ -1,180 +1,232 @@
-# RTSP Livestream App with Overlays
+# 🎥 LiveStream Pro – RTSP Livestream App with Custom Overlays
 
-This project is a **Full Stack Livestream App** built with **Flask (Python)**, **React**, and **MongoDB**. Users can view a livestream video from an **RTSP URL** and manage custom overlays (text or logos) on the video. The app supports creating, reading, updating, and deleting overlay settings.
+**LiveStream Pro** is a **Full Stack Livestream Application** built using **Flask**, **React**, and **MongoDB**.
+It allows users to view **live RTSP video streams** and manage **custom overlays (text or logos)** in real-time.
+Supports full **CRUD operations** for overlays.
 
 ---
 
-## **Features**
+## 🚀 Features
 
 ### **Landing Page**
-- Users can input an RTSP URL to view a livestream.
-- Basic video controls: play, pause, and volume.
+
+* Users can input an **RTSP URL** to view a livestream.
+* Video embedded on the landing page with basic controls: **play, pause, volume**.
+
+### **App Functionality**
+
+* Play livestream from RTSP URL.
+* Support multiple video types (RTSP/HLS/MP4 if needed).
+* Basic controls for playback.
 
 ### **Overlay Options**
-- Add custom overlays (text or logos) on the livestream.
-- Overlays can be positioned and resized.
-- Overlays are saved in MongoDB.
+
+* Users can add custom overlays (text or logos).
+* Overlays can be positioned and resized.
 
 ### **CRUD API for Overlays**
-- **Create:** Save custom overlay settings.
-- **Read:** Retrieve saved overlays.
-- **Update:** Modify existing overlays.
-- **Delete:** Remove overlays.
+
+* **Create:** Save overlay settings (position, size, content).
+* **Read:** Retrieve saved overlays.
+* **Update:** Modify existing overlay settings.
+* **Delete:** Remove overlays.
 
 ---
 
-## **Tech Stack**
+## 🧠 Tech Stack
 
-- **Backend:** Python, Flask, OpenCV, PyMongo  
-- **Frontend:** React  
-- **Database:** MongoDB  
-- **Video Streaming:** RTSP-compatible  
+| Layer         | Technology                            |
+| ------------- | ------------------------------------- |
+| **Frontend**  | React.js                              |
+| **Backend**   | Flask, Flask-CORS, Werkzeug           |
+| **Database**  | MongoDB                               |
+| **Streaming** | RTSP-compatible video (OpenCV/FFmpeg) |
+| **Runtime**   | Node.js + Python 3.10                 |
 
 ---
 
-## **Project Structure**
+## 📂 Project Structure
 
 ```
-
 livestream-app/
 │
 ├── backend/
-│   ├── app.py
-│   ├── config.py
-│   ├── models.py
+│   ├── app.py                  # Main Flask app
+│   ├── config.py               # Environment variables, MongoDB config
+│   ├── models.py               # MongoDB models
 │   ├── routes/
-│   │   ├── overlays.py
-│   │   └── livestream.py
+│   │   ├── overlays.py         # Overlay CRUD API
+│   │   └── stream_routes.py    # RTSP/HLS stream handling
 │   ├── utils/
-│   │   └── rtsp_stream.py
-│   └── requirements.txt
+│   │   └── video_processor.py  # RTSP video processing
+│   ├── requirements.txt        # Backend dependencies
+│   └── .env                    # MongoDB URI
 │
 ├── frontend/
-│   ├── public/index.html
-│   ├── src/App.jsx
-│   ├── src/index.jsx
-│   ├── src/components/VideoPlayer.jsx
-│   ├── src/components/OverlayManager.jsx
-│   └── src/api/overlayApi.js
+│   ├── public/
+│   │   └── index.html
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── index.jsx
+│   │   ├── components/
+│   │   │   ├── VideoPlayer.jsx
+│   │   │   ├── OverlayManager.jsx
+│   │   │   ├── LandingPage.jsx
+│   │   │   └── OverlayForm.jsx
+│   │   ├── api/
+│   │   │   └── overlayApi.js
+│   │   └── styles/
+│   │       ├── App.css
+│   │       ├── VideoPlayer.css
+│   │       └── OverlayManager.css
+│   ├── package.json
+│   └── vite.config.js
+│
+├── documentation/
+│   ├── API_Documentation.md
+│   ├── User_Guide.md
+│   └── Setup_Instructions.md
 │
 ├── .env
 └── README.md
-
-````
+```
 
 ---
 
-## **Setup Instructions (Windows)**
+## ⚙️ Backend Setup (Flask)
 
-### **1. Backend Setup**
+1. Navigate to backend folder:
 
-1. Open Command Prompt and navigate to backend folder:
-```cmd
-cd D:\path\to\livestream-app\backend
-````
+```bash
+cd backend
+```
 
-2. Create a virtual environment using Python 3.10:
+2. Create & activate virtual environment:
 
-```cmd
+```bash
 py -3.10 -m venv venv
-```
-
-3. Activate the virtual environment:
-
-```cmd
+# Windows
 venv\Scripts\activate
+# Linux/Mac
+source venv/bin/activate
 ```
 
-4. Install dependencies:
+3. Install dependencies:
 
-```cmd
+```bash
 pip install -r requirements.txt
 ```
 
-5. Create a `.env` file with your MongoDB URI:
+4. Create `.env` file with MongoDB URI:
 
 ```
 MONGO_URI=mongodb://localhost:27017/livestream_db
 ```
 
-6. Run the backend:
+5. Run Flask server:
 
-```cmd
+```bash
 python app.py
 ```
 
-* Backend will run on `http://localhost:5000`
+Backend runs at: 📡 `http://localhost:5000`
+
+### **Backend Dependencies (`requirements.txt`)**
+
+```
+Flask==2.3.3
+Flask-CORS==4.0.0
+pymongo==4.5.0
+python-dotenv==1.0.0
+Werkzeug==2.3.7
+```
 
 ---
 
-### **2. Frontend Setup**
+## 🎨 Frontend Setup (React)
 
-1. Open a new Command Prompt and navigate to frontend folder:
+1. Navigate to frontend folder:
 
-```cmd
-cd D:\path\to\livestream-app\frontend
+```bash
+cd ../frontend
 ```
 
-2. Install Node dependencies:
+2. Install dependencies:
 
-```cmd
+```bash
 npm install
 ```
 
-3. Run React frontend:
+3. Start React app:
 
-```cmd
+```bash
 npm start
 ```
 
-* App will open at `http://localhost:3000`
+Frontend runs at: 🌐 `http://localhost:3000`
 
 ---
 
-## **Usage**
+## 📡 API Endpoints
 
-### **Viewing Livestream**
-
-1. Go to the frontend app.
-2. Enter your **RTSP URL** in the input box.
-3. The livestream will appear below.
-
-### **Managing Overlays**
-
-1. In **Overlay Manager**, enter overlay `Name` and `Text`.
-2. Click **Add Overlay**.
-3. Overlays are saved in MongoDB and will appear on the livestream.
+| Method     | Endpoint                     | Description            |
+| ---------- | ---------------------------- | ---------------------- |
+| **POST**   | `/api/overlays`              | Create a new overlay   |
+| **GET**    | `/api/overlays`              | Retrieve all overlays  |
+| **PUT**    | `/api/overlays/<name>`       | Update overlay by name |
+| **DELETE** | `/api/overlays/<name>`       | Delete overlay by name |
+| **GET**    | `/api/stream?url=<RTSP_URL>` | Stream RTSP video feed |
 
 ---
 
-## **API Endpoints**
+## 🧩 Example Overlay JSON
 
-| Method | Endpoint                     | Description            |
-| ------ | ---------------------------- | ---------------------- |
-| POST   | `/api/overlays`              | Create new overlay     |
-| GET    | `/api/overlays`              | Retrieve all overlays  |
-| PUT    | `/api/overlays/<name>`       | Update overlay by name |
-| DELETE | `/api/overlays/<name>`       | Delete overlay by name |
-| GET    | `/api/stream?url=<RTSP_URL>` | Livestream video feed  |
-
----
-
-## **Notes**
-
-* Use [rtsp.me](https://rtsp.me) to create temporary RTSP streams for testing.
-* Ensure MongoDB is running before starting the backend.
-* Overlays are currently text-based, but you can extend to images/logos.
+```json
+{
+  "name": "LiveChat",
+  "type": "text",
+  "content": "User123: Hello!",
+  "position": { "x": 100, "y": 150 },
+  "size": { "width": 300, "height": 50 }
+}
+```
 
 ---
 
-## **Optional Production Setup**
+## 📺 Using the App
 
-* Use **Gunicorn + Nginx** for Flask backend.
-* Use **nginx or Caddy** to serve React frontend.
-* Dockerize backend and frontend for one-command deployment.
+1. Run **Flask backend**: `python app.py`
+2. Start **React frontend**: `npm start`
+3. Open browser → [http://localhost:3000](http://localhost:3000)
+4. Enter RTSP Stream URL (example: `rtsp://rtsp.me/abcd1234`)
+5. Manage overlays via **Overlay Manager** UI
 
 ---
 
-## **Author**
+## 🧠 Notes
 
-* **Full Stack Developer:** Raju Sabhavath
+* Use [**rtsp.me**](https://rtsp.me) for free temporary RTSP streams
+* MongoDB must be running locally (`mongodb://localhost:27017`)
+* Overlays are stored in MongoDB and auto-loaded on page refresh
+* Frontend communicates with backend via `overlayApi.js`
+
+---
+
+## 🧑‍💻 Author
+
+**Raju Sabhavath** – Full Stack Developer
+📧 [raju@example.com](mailto:raju@example.com)
+🌐 [github.com/raju-sabhavath](https://github.com/raju-sabhavath)
+
+---
+
+## ⭐ Support
+
+If this project helps you, please **star ⭐ this repository** on GitHub!
+
+---
+
+## 🏷️ License
+
+MIT License
+
